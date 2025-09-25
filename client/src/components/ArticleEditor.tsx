@@ -98,137 +98,151 @@ export function ArticleEditor({ article, onSave, onCancel }: ArticleEditorProps)
   };
 
   return (
-    <div className="space-y-6" data-testid="article-editor">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div>
-          <Label htmlFor="title">Article Title *</Label>
+    <div className="bg-card rounded-xl p-8 shadow-lg border border-border/20" data-testid="article-editor">
+      <div className="mb-8">
+        <h3 className="text-2xl font-bold text-primary mb-2">
+          {article ? 'Edit Article' : 'Create New Article'}
+        </h3>
+        <p className="text-muted-foreground">
+          {article ? 'Update your article content and settings below.' : 'Fill in the details below to create a new article for Milestone Radio.'}
+        </p>
+      </div>
+
+      <div className="space-y-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="space-y-2">
+            <Label htmlFor="title" className="text-sm font-semibold text-primary">Article Title *</Label>
+            <Input
+              id="title"
+              type="text"
+              placeholder="Enter an engaging article title..."
+              value={formData.title}
+              onChange={(e) => handleInputChange('title', e.target.value)}
+              className="h-12 text-lg"
+              data-testid="input-title"
+            />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="category" className="text-sm font-semibold text-primary">Category</Label>
+            <Select
+              value={formData.category}
+              onValueChange={(value) => handleInputChange('category', value)}
+            >
+              <SelectTrigger className="h-12" data-testid="select-category">
+                <SelectValue placeholder="Select a category" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="education">📚 Education</SelectItem>
+                <SelectItem value="events">🎉 Events</SelectItem>
+                <SelectItem value="community">🤝 Community</SelectItem>
+                <SelectItem value="achievements">🏆 Achievements</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+        </div>
+
+        <div className="space-y-2">
+          <Label htmlFor="author" className="text-sm font-semibold text-primary">Author</Label>
           <Input
-            id="title"
+            id="author"
             type="text"
-            placeholder="Enter article title..."
-            value={formData.title}
-            onChange={(e) => handleInputChange('title', e.target.value)}
-            data-testid="input-title"
+            placeholder="Author name..."
+            value={formData.author}
+            onChange={(e) => handleInputChange('author', e.target.value)}
+            className="h-12"
+            data-testid="input-author"
           />
         </div>
-        <div>
-          <Label htmlFor="category">Category</Label>
-          <Select
-            value={formData.category}
-            onValueChange={(value) => handleInputChange('category', value)}
+
+        <div className="space-y-2">
+          <Label htmlFor="excerpt" className="text-sm font-semibold text-primary">Article Excerpt</Label>
+          <Input
+            id="excerpt"
+            type="text"
+            placeholder="Brief description of the article..."
+            value={formData.excerpt}
+            onChange={(e) => handleInputChange('excerpt', e.target.value)}
+            className="h-12"
+            data-testid="input-excerpt"
+          />
+        </div>
+
+        <div className="space-y-2">
+          <Label className="text-sm font-semibold text-primary">Featured Image</Label>
+          <div 
+            className="border-2 border-dashed border-border rounded-lg p-8 text-center hover:border-primary/50 transition-colors cursor-pointer"
+            onClick={() => fileInputRef.current?.click()}
+            data-testid="image-upload-area"
           >
-            <SelectTrigger data-testid="select-category">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="education">Education</SelectItem>
-              <SelectItem value="events">Events</SelectItem>
-              <SelectItem value="community">Community</SelectItem>
-              <SelectItem value="achievements">Achievements</SelectItem>
-            </SelectContent>
-          </Select>
-        </div>
-      </div>
-
-      <div>
-        <Label htmlFor="author">Author</Label>
-        <Input
-          id="author"
-          type="text"
-          placeholder="Author name..."
-          value={formData.author}
-          onChange={(e) => handleInputChange('author', e.target.value)}
-          data-testid="input-author"
-        />
-      </div>
-
-      <div>
-        <Label htmlFor="excerpt">Article Excerpt</Label>
-        <Input
-          id="excerpt"
-          type="text"
-          placeholder="Brief description of the article..."
-          value={formData.excerpt}
-          onChange={(e) => handleInputChange('excerpt', e.target.value)}
-          data-testid="input-excerpt"
-        />
-      </div>
-
-      <div>
-        <Label>Featured Image</Label>
-        <div 
-          className="border-2 border-dashed border-border rounded-lg p-8 text-center hover:border-primary/50 transition-colors cursor-pointer"
-          onClick={() => fileInputRef.current?.click()}
-          data-testid="image-upload-area"
-        >
-          {uploading ? (
-            <div className="animate-spin">
+            {uploading ? (
+              <div className="animate-spin">
+                <CloudUpload className="text-muted-foreground text-3xl mb-4 mx-auto" />
+              </div>
+            ) : (
               <CloudUpload className="text-muted-foreground text-3xl mb-4 mx-auto" />
-            </div>
-          ) : (
-            <CloudUpload className="text-muted-foreground text-3xl mb-4 mx-auto" />
-          )}
-          <p className="text-muted-foreground mb-2">
-            Drag & drop an image here, or <span className="text-primary hover:underline">browse</span>
-          </p>
-          <p className="text-sm text-muted-foreground">Supports JPG, PNG up to 5MB</p>
-          {formData.featuredImage && (
-            <div className="mt-4">
-              <img 
-                src={formData.featuredImage} 
-                alt="Featured" 
-                className="max-w-xs mx-auto rounded-lg"
-                data-testid="featured-image-preview"
-              />
-            </div>
-          )}
-          <input
-            ref={fileInputRef}
-            type="file"
-            className="hidden"
-            accept="image/*"
-            onChange={handleFileSelect}
-            data-testid="file-input"
+            )}
+            <p className="text-muted-foreground mb-2">
+              Drag & drop an image here, or <span className="text-primary hover:underline">browse</span>
+            </p>
+            <p className="text-sm text-muted-foreground">Supports JPG, PNG up to 5MB</p>
+            {formData.featuredImage && (
+              <div className="mt-4">
+                <img 
+                  src={formData.featuredImage} 
+                  alt="Featured" 
+                  className="max-w-xs mx-auto rounded-lg"
+                  data-testid="featured-image-preview"
+                />
+              </div>
+            )}
+            <input
+              ref={fileInputRef}
+              type="file"
+              className="hidden"
+              accept="image/*"
+              onChange={handleFileSelect}
+              data-testid="file-input"
+            />
+          </div>
+        </div>
+
+        <div className="space-y-2">
+          <Label className="text-sm font-semibold text-primary">Article Content *</Label>
+          <RichTextEditor
+            value={formData.content}
+            onChange={(value) => handleInputChange('content', value)}
+            placeholder="Start writing your article..."
           />
         </div>
-      </div>
 
-      <div>
-        <Label>Article Content *</Label>
-        <RichTextEditor
-          value={formData.content}
-          onChange={(value) => handleInputChange('content', value)}
-          placeholder="Start writing your article..."
-        />
-      </div>
-
-      <div className="flex justify-between">
-        <Button 
-          type="button" 
-          variant="outline" 
-          onClick={onCancel}
-          data-testid="button-cancel"
-        >
-          Cancel
-        </Button>
-        <div className="space-x-3">
+        <div className="flex justify-between pt-4">
           <Button 
             type="button" 
-            variant="outline"
-            onClick={() => handleSubmit(false)}
-            disabled={saving}
-            data-testid="button-save-draft"
+            variant="outline" 
+            onClick={onCancel}
+            data-testid="button-cancel"
           >
-            Save as Draft
+            Cancel
           </Button>
-          <Button 
-            type="button"
-            onClick={() => handleSubmit(true)}
-            disabled={saving}
-            data-testid="button-publish"
-          >
-            {saving ? 'Publishing...' : 'Publish Article'}
-          </Button>
+          <div className="space-x-3">
+            <Button 
+              type="button" 
+              variant="outline"
+              onClick={() => handleSubmit(false)}
+              disabled={saving}
+              data-testid="button-save-draft"
+            >
+              Save as Draft
+            </Button>
+            <Button 
+              type="button"
+              onClick={() => handleSubmit(true)}
+              disabled={saving}
+              data-testid="button-publish"
+            >
+              {saving ? 'Publishing...' : 'Publish Article'}
+            </Button>
+          </div>
         </div>
       </div>
     </div>

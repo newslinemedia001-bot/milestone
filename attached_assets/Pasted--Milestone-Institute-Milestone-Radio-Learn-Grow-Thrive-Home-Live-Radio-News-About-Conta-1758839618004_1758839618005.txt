@@ -1,0 +1,119 @@
+
+Milestone Institute
+Milestone Radio
+Learn, Grow & Thrive
+
+Home
+Live Radio
+News
+About
+Contact
+
+Admin
+Live on Air
+Milestone Institute Radio
+Broadcasting educational excellence, inspiring stories, and community news 24/7. Empowering minds through quality education and communication.
+
+Now Playing
+Educational Hour with Dr. Wachira
+
+
+Crystal Clear Audio
+High-quality streaming for the best listening experience
+
+Live Broadcasting
+Real-time educational content and community news
+
+Global Reach
+Connect with listeners worldwide, anytime, anywhere
+
+Latest News
+Stay updated with the latest news from Milestone Institute and educational insights
+
+All News
+Education
+Events
+Community
+Achievements
+Milestone Institute Launches New Digital Learning Platform
+Education
+Sep 20, 2024
+Milestone Institute Launches New Digital Learning Platform
+Milestone Institute announces the launch of an innovative digital learning platform to enhance student education with interactive modules and collaboration tools.
+
+Dr. Sarah Wachira
+Read More
+Students Excel in National Science Competition
+Achievements
+Sep 18, 2024
+Students Excel in National Science Competition
+Milestone Institute students achieve top three positions in the National Science Competition with innovative environmental projects.
+
+Prof. James Mburu
+Read More
+Community Outreach Program: Empowering Local Schools
+Community
+Sep 15, 2024
+Community Outreach Program: Empowering Local Schools
+Milestone Institute extends support to local primary schools through educational resources and teacher training programs.
+
+Ms. Grace Njoki
+Read More
+Annual Education Excellence Awards Ceremony
+Events
+Sep 12, 2024
+Annual Education Excellence Awards Ceremony
+Save the date for our Annual Education Excellence Awards Ceremony celebrating outstanding achievements in education.
+
+Events Committee
+Read More
+Load More Articles
+Milestone Institute
+Milestone Radio
+Learn, Grow & Thrive
+
+Broadcasting educational excellence and community news from Milestone Institute. Inspiring minds and building futures through quality education and communication.
+
+Quick Links
+About Us
+Programs
+Admissions
+Student Life
+Alumni
+Contact
+Milestone Institute
+Educational Complex
+Nairobi, Kenya
+
++254 700 000 000
+
+info@milestoneinstitute.ac.ke
+
+© 2024 Milestone Institute. All rights reserved.
+
+Privacy Policy
+Terms of Service
+Cookie Policy
+[plugin:runtime-error-plugin] The user aborted a request.
+    at <anonymous> (/home/runner/workspace/node_modules/@replit/vite-plugin-runtime-error-modal/src/index.ts:29:37)
+    at <anonymous> (/home/runner/workspace/node_modules/vite/dist/node/chunks/dep-D_zLpgQd.js:59461:39)
+    at Set.forEach (<anonymous>)
+    at WebSocket.<anonymous> (/home/runner/workspace/node_modules/vite/dist/node/chunks/dep-D_zLpgQd.js:59461:17)
+    at WebSocket.emit (node:events:524:28)
+    at Receiver.receiverOnMessage (/home/runner/workspace/node_modules/vite/dist/node/chunks/dep-D_zLpgQd.js:58455:22)
+    at Receiver.emit (node:events:524:28)
+    at Receiver.dataMessage (/home/runner/workspace/node_modules/vite/dist/node/chunks/dep-D_zLpgQd.js:56035:14)
+    at Receiver.getData (/home/runner/workspace/node_modules/vite/dist/node/chunks/dep-D_zLpgQd.js:55935:10)
+    at Receiver.startLoop (/home/runner/workspace/node_modules/vite/dist/node/chunks/dep-D_zLpgQd.js:55606:16)
+    at Receiver._write (/home/runner/workspace/node_modules/vite/dist/node/chunks/dep-D_zLpgQd.js:55533:10)
+    at writeOrBuffer (node:internal/streams/writable:572:12)
+    at _write (node:internal/streams/writable:501:10)
+    at Writable.write (node:internal/streams/writable:510:10)
+    at Socket.socketOnData (/home/runner/workspace/node_modules/vite/dist/node/chunks/dep-D_zLpgQd.js:58590:37)
+    at Socket.emit (node:events:524:28)
+    at addChunk (node:internal/streams/readable:561:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)
+    at Readable.push (node:internal/streams/readable:392:5)
+    at TCP.onStreamRead (node:internal/stream_base_commons:191:23
+Click outside, press Esc key, or fix the code to dismiss.
+You can also disable this overlay by setting server.hmr.overlay to false in vite.config.js.

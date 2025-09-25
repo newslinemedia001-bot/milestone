@@ -17,6 +17,7 @@ import { Article, CreateArticleData } from '@/types/article';
 export const useArticles = () => {
   const [articles, setArticles] = useState<Article[]>([]);
   const [loading, setLoading] = useState(true);
+  const [firebaseUnavailable, setFirebaseUnavailable] = useState(false);
 
   // Sample articles for demo/fallback purposes
   const sampleArticles: Article[] = [
@@ -74,6 +75,15 @@ export const useArticles = () => {
     try {
       setLoading(true);
       
+      // Short-circuit if Firebase is known to be unavailable
+      if (firebaseUnavailable) {
+        const filteredSamples = category 
+          ? sampleArticles.filter(article => article.category === category)
+          : sampleArticles;
+        setArticles(filteredSamples);
+        return;
+      }
+      
       // Try to fetch from Firebase first
       const articlesRef = collection(db, 'articles');
       
@@ -110,8 +120,15 @@ export const useArticles = () => {
           : sampleArticles;
         setArticles(filteredSamples);
       }
-    } catch (error) {
-      console.error('Error fetching articles:', error);
+    } catch (error: any) {
+      // Check if it's a Firebase precondition error and mark Firebase as unavailable
+      if (error?.code === 'failed-precondition' || error?.code === 'permission-denied') {
+        console.warn('Firebase unavailable, using fallback data');
+        setFirebaseUnavailable(true);
+      } else {
+        console.error('Error fetching articles:', error);
+      }
+      
       // Fall back to sample articles on error
       const filteredSamples = category 
         ? sampleArticles.filter(article => article.category === category)
@@ -125,6 +142,12 @@ export const useArticles = () => {
   const fetchAllArticles = async () => {
     try {
       setLoading(true);
+      
+      // Short-circuit if Firebase is known to be unavailable
+      if (firebaseUnavailable) {
+        setArticles(sampleArticles);
+        return;
+      }
       
       // Try to fetch from Firebase first
       const articlesRef = collection(db, 'articles');
@@ -145,8 +168,15 @@ export const useArticles = () => {
         // Fall back to sample articles if no data found
         setArticles(sampleArticles);
       }
-    } catch (error) {
-      console.error('Error fetching all articles:', error);
+    } catch (error: any) {
+      // Check if it's a Firebase precondition error and mark Firebase as unavailable
+      if (error?.code === 'failed-precondition' || error?.code === 'permission-denied') {
+        console.warn('Firebase unavailable, using fallback data');
+        setFirebaseUnavailable(true);
+      } else {
+        console.error('Error fetching all articles:', error);
+      }
+      
       // Fall back to sample articles on error
       setArticles(sampleArticles);
     } finally {
