@@ -1,0 +1,44 @@
+rules_version = '2';
+service cloud.firestore {
+match /databases/{database}/documents {
+// Allow everyone to read articles
+match /articles/{document} {
+allow read: if true;
+allow write: if request.auth != null &&
+request.auth.token.email in [
+"bramwela8@gmail.com" // Replace with your admin email
+];
+}
+
+// Comments collection (for future feature)
+match /comments/{document} {
+  allow read: if true;
+  allow write: if request.auth != null;
+}
+// Analytics collection (for future feature) 
+match /analytics/{document} {
+  allow read, write: if request.auth != null;
+}
+}
+} cloudinary settings i created a folder called articles , Cloud name
+dsrj21orp upload i prefer unsigned i created unsigned upload called milestone_unsigned so as we dont use apis // Import the functions you need from the SDKs you need
+import { initializeApp } from "firebase/app";
+import { getAnalytics } from "firebase/analytics";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+apiKey: "AIzaSyB07c5ehb9CV4i6mYrR8zPfM_d6KttjVlU",
+authDomain: "milestone-95d76.firebaseapp.com",
+projectId: "milestone-95d76",
+storageBucket: "milestone-95d76.firebasestorage.app",
+messagingSenderId: "417561933725",
+appId: "1:417561933725:web:261688d5031778019e6174",
+measurementId: "G-EEL8GH4X60"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app); <iframe src="https://a4.asurahosting.com/public/milestone/embed?theme=light" frameborder="0" allowtransparency="true" style="width: 100%; min-height: 150px; border: 0;"></iframe> so let me start,,,,i previously made a radio with asura called newsline radio in newslineradio.netlify.app i made the iframe auto play whenever one opens the web,,,so i was given another tsk to make another for milestone,,, go to https://www.milestoneinstitute.ac.ke/ you can see it,, i want you to use their color forthe theme,,,in this web i want those firebase configurations hardocded on the code,,,even cloudinary,,,here is why , this is because after u make this next js app i will do an npm export which i will copy all the files to radio folder in index_html folder on their domain as they use wordpress, so i want you to make this website not server depended and no routing or anything that may cause it not to work and hardocde the variables as wordpress doesnt have place to store them,,dont worry about secuirty as u can see i had put rules,,those rules dont hardcode them,,,i just give u to see but the cloudinary and fiiberbase configuration u need to hardocde them,,,u may be wondering why firebase and cloudinary,,this is because similar to newsline radio i want it to also have a place for articles below the iframe,so i attached how the articles look and also the editor from newsline,,,,their editor uses firebase for storing articles and cloudinary for images,,,u see how iam able to drag and drop images and how enriched the editor is,,,i want that i want also u to put the logo on the navbar,,,but for this web also u can add abit here and there milestoneinstitute as its a school radio not too blunk,,,also i want you to put aadmin navigation at the footer i can click i can go to admin and also when i click the logo,,,also the admin i want it to use email/password authentication no google sign in,,when email/password person is logged in he can go to the dashboard and edit /delete /add articles at the enriched editor,,,colors use from milestone institute,,,make it far better than the newslineradio i made,,,u understand?
