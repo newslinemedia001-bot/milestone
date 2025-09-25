@@ -1,0 +1,125 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Milestone Institute Brand Colors */
+  --background: hsl(0, 0%, 100%);
+  --foreground: hsl(217, 91%, 15%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(217, 91%, 15%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(217, 91%, 15%);
+  --primary: hsl(217, 91%, 15%); /* Dark Blue */
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(195, 100%, 85%); /* Light Blue */
+  --secondary-foreground: hsl(217, 91%, 15%);
+  --muted: hsl(195, 100%, 95%);
+  --muted-foreground: hsl(217, 50%, 45%);
+  --accent: hsl(195, 100%, 85%); /* Light Blue */
+  --accent-foreground: hsl(217, 91%, 15%);
+  --destructive: hsl(0, 84.2%, 60.2%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --border: hsl(195, 100%, 90%);
+  --input: hsl(195, 100%, 95%);
+  --ring: hsl(217, 91%, 15%);
+  --radius: 0.75rem;
+  --chart-1: hsl(217, 91%, 15%);
+  --chart-2: hsl(195, 100%, 75%);
+  --chart-3: hsl(217, 50%, 35%);
+  --chart-4: hsl(195, 100%, 65%);
+  --chart-5: hsl(217, 91%, 25%);
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+.dark {
+  --background: hsl(222.2, 84%, 4.9%);
+  --foreground: hsl(210, 40%, 98%);
+  --card: hsl(222.2, 84%, 4.9%);
+  --card-foreground: hsl(210, 40%, 98%);
+  --popover: hsl(222.2, 84%, 4.9%);
+  --popover-foreground: hsl(210, 40%, 98%);
+  --primary: hsl(221.2, 83.2%, 53.3%);
+  --primary-foreground: hsl(222.2, 84%, 4.9%);
+  --secondary: hsl(217.2, 32.6%, 17.5%);
+  --secondary-foreground: hsl(210, 40%, 98%);
+  --muted: hsl(217.2, 32.6%, 17.5%);
+  --muted-foreground: hsl(215, 20.2%, 65.1%);
+  --accent: hsl(217.2, 32.6%, 17.5%);
+  --accent-foreground: hsl(210, 40%, 98%);
+  --destructive: hsl(0, 62.8%, 30.6%);
+  --destructive-foreground: hsl(210, 40%, 98%);
+  --border: hsl(217.2, 32.6%, 17.5%);
+  --input: hsl(217.2, 32.6%, 17.5%);
+  --ring: hsl(221.2, 83.2%, 53.3%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+/* Custom styles for radio player */
+.radio-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.live-indicator {
+  background: linear-gradient(45deg, #ef4444, #f97316);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* Custom scrollbar for admin panel */
+.admin-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.admin-scroll::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+.admin-scroll::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+/* Rich text editor styles */
+.rich-editor {
+  min-height: 300px;
+}
+
+.rich-editor .ProseMirror {
+  outline: none;
+  padding: 1rem;
+  min-height: 300px;
+}
+
+.rich-editor .ProseMirror p {
+  margin: 0.5rem 0;
+}
+
+.rich-editor .ProseMirror h1,
+.rich-editor .ProseMirror h2,
+.rich-editor .ProseMirror h3 {
+  font-weight: bold;
+  margin: 1rem 0 0.5rem 0;
+}
+
+.rich-editor .ProseMirror h1 {
+  font-size: 1.5rem;
+}
+
+.rich-editor .ProseMirror h2 {
+  font-size: 1.25rem;
+}
+
+.rich-editor .ProseMirror h3 {
+  font-size: 1.125rem;
+}
